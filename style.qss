@@ -1,0 +1,136 @@
+
+QMainWindow {
+    background: #f4f7fb;
+}
+
+QFrame#Sidebar {
+    background: white;
+    border-right: 1px solid #e5e9f2;
+}
+
+QFrame#Card {
+    background: white;
+    border: 1px solid #e5e9f2;
+    border-radius: 16px;
+}
+
+QPushButton#MenuButton {
+    background: transparent;
+    border: none;
+    text-align: left;
+    padding: 14px;
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+QPushButton#MenuButton:hover {
+    background: #edf3ff;
+}
+
+QPushButton#MenuButton:checked {
+    background: #2d7cff;
+    color: white;
+}
+
+QPushButton#BlueButton {
+    background: #2d7cff;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 12px;
+    font-weight: bold;
+}
+
+QPushButton#BlueButton:hover {
+    background: #1f6df2;
+}
+
+QPushButton#GreenButton {
+    background: white;
+    color: #22aa55;
+    border: 1px solid #8dd5a8;
+    border-radius: 10px;
+    padding: 12px;
+    font-weight: bold;
+}
+
+QPushButton#OrangeButton {
+    background: white;
+    color: #ff9800;
+    border: 1px solid #ffc266;
+    border-radius: 10px;
+    padding: 12px;
+    font-weight: bold;
+}
+
+QPushButton#RedButton {
+    background: white;
+    color: #ff4d4f;
+    border: 1px solid #ff9b9d;
+    border-radius: 10px;
+    padding: 12px;
+    font-weight: bold;
+}
+
+QPushButton#TableTopBtn {
+    background: white;
+    color: grey;
+    border: 3px solid #edf3ff;
+    border-radius: 10px;
+    width: 60px;
+    height: 28px;
+    padding: 6px 12px;
+    font-weight: bold;
+}
+
+QPushButton#TableTopBtn::hover {
+    background: #edf3ff;
+}
+
+
+
+QLabel#PageTitle {
+    font-size: 28px;
+    font-weight: bold;
+}
+
+QLabel#SectionTitle {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+QTableWidget {
+    border: none;
+    background: white;
+    gridline-color: #edf0f5;
+}
+
+QHeaderView::section {
+    background: #f7f9fc;
+    border: none;
+    padding: 10px;
+    font-weight: bold;
+}
+
+QLineEdit, QComboBox, QSpinBox {
+    border: 1px solid #dfe5ef;
+    border-radius: 8px;
+    padding: 8px;
+    background: white;
+}
+
+QTabWidget::pane {
+    border: none;
+}
+
+QTabBar::tab {
+    background: #edf2fa;
+    padding: 10px 18px;
+    border-radius: 8px;
+    margin-right: 8px;
+}
+
+QTabBar::tab:selected {
+    background: #2d7cff;
+    color: white;
+}

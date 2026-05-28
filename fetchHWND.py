@@ -1,6 +1,7 @@
 import win32gui
+from models import GameAccount 
 
-def enum_callback(hwnd, flash_windows):
+def enum_callback(hwnd, game_accounts):
     if not win32gui.IsWindowVisible(hwnd):
         return
 
@@ -14,15 +15,15 @@ def enum_callback(hwnd, flash_windows):
         or "Adobe Flash Player" in title
         or "flashplayer" in title.lower()
     ):
-        flash_windows.append(hwnd)
+        game_accounts.append(GameAccount(hwnd, title))
 
 
 def scan_flash_windows():
-    flash_windows = []
-    win32gui.EnumWindows(enum_callback, flash_windows)
+    game_accounts = []
+    win32gui.EnumWindows(enum_callback, game_accounts)
 
     print("\nFound Flash HWNDs:")
-    for hwnd in flash_windows:
+    for hwnd in game_accounts:
         print(hwnd)
 
-    return flash_windows
+    return game_accounts
