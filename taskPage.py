@@ -1,29 +1,48 @@
-
-from PyQt5.QtCore import Qt
-from PyQt5.QtGui import QFont, QColor
+from PyQt5.QtCore import *
+from PyQt5.QtGui import *
 from PyQt5.QtWidgets import *
-import qtawesome as qta
 
-from PyQt5.QtGui import QFont
-
+from widgets.character import CharacterSidebar
+from widgets.task import TaskCard, TaskListWidget
 
 class TaskPage(QWidget):
 
-    def __init__(self, main_window):
-        super().__init__()
-
-        self.main_window = main_window
+    def __init__(self, parent=None):
+        super().__init__(parent)
 
         self.setup_ui()
 
     def setup_ui(self):
 
-        layout = QVBoxLayout(self)
+        layout = QHBoxLayout(self)
 
-        label = QLabel("任务管理页（待扩展）")
+        self.sidebar = CharacterSidebar()
+        self.task_list = TaskListWidget()
 
-        label.setFont(
-            QFont("Microsoft YaHei", 24)
+        layout.addWidget(self.sidebar)
+        layout.addWidget(self.task_list, 1)
+
+        self.sidebar.characterSelected.connect(
+            self.task_list.load_character
         )
 
-        layout.addWidget(label)
+        self.sidebar.load_characters([
+            "Mage001",
+            "Knight002",
+            "Archer003",
+            "Priest004",
+            "Mage001",
+            "Knight002",
+            "Archer003",
+            "Priest004",
+            "Mage001",
+            "Knight002",
+            "Archer003",
+            "Priest004",
+        ])
+
+        self.task_list.load_character(
+            "Mage001"
+        )
+
+    

@@ -4,6 +4,7 @@ from PyQt5.QtGui import QFont, QColor
 from PyQt5.QtWidgets import *
 import qtawesome as qta
 
+from dashboard.roleRow import RoleRow
 from fetchHWND import scan_flash_windows
 
 
@@ -42,11 +43,14 @@ class DashboardPage(QWidget):
 
         # layout.addLayout(stats_layout)
 
+        layout.addWidget(RoleRow(self))
+
         # Middle
         middle_layout = QHBoxLayout()
 
         # LEFT SIDE
         left_layout = QVBoxLayout()
+
 
         # Character Table
         table_card = QFrame()

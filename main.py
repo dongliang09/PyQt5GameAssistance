@@ -4,7 +4,7 @@ from PyQt5.QtGui import QFont, QColor
 from PyQt5.QtWidgets import *
 import qtawesome as qta
 
-from dashboard import DashboardPage
+from dashboard.dashboard import DashboardPage
 from taskPage import TaskPage
 from settingPage import SettingPage
 
