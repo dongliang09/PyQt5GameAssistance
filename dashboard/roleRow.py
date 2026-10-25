@@ -67,122 +67,165 @@ class RoleRow(QWidget):
     def __init__(self, parent=None):
         super().__init__(parent)
 
-        # self.setFixedSize(230, 110)
+        self.setFixedSize(1200, 250)
 
-        layout = QHBoxLayout(self)
-        layout.setContentsMargins(16, 14, 16, 14)
+        self.layout = QHBoxLayout(self)
+        self.layout.setContentsMargins(16, 14, 16, 14)
+        self.layout.setSpacing(16)
 
-        # Add role cards
-        for (name, occupation, sex, task, progress, total, status) in ROLES:
-            card = RoleCard(name, occupation, sex, task, progress, total, status)
-            layout.addWidget(card)
+        self.cards = []
+        self.setRoles(ROLES)
+
+    def clearCards(self):
+        while self.layout.count():
+            item = self.layout.takeAt(0)
+            if item.widget():
+                item.widget().deleteLater()
+        self.cards.clear()
+
+    def setRoles(self, roles):
+        self.clearCards()
+        for role in roles:
+            card = RoleCard()
+            card.setData(*role)
+            self.cards.append(card)
+            self.layout.addWidget(card)
+        self.adjustSize()
 
 class RoleCard(QWidget):
 
-    def __init__(self, name, occupation, sex, task, progress, total, status, parent=None):
+    def __init__(self, parent=None):
         super().__init__(parent)
-        self.name = name
-        self.ocupation = occupation
-        self.sex = sex
-        self.task = task
-        self.progress = progress
-        self.total = total
-        self.status = status
-        self.initUI()
-        
-    def initUI(self):
-        # 1. Main Widget Container Styling
+
         self.setFixedSize(380, 160)
         self.setObjectName("MainCard")
+
         self.setStyleSheet("""
-            QWidget#MainCard {
-                background-color: #FFFFFF;
-                border: 1px solid #EAEAEA;
-                border-radius: 12px;
+            QWidget#MainCard{
+                background:white;
+                border:1px solid #EAEAEA;
+                border-radius:12px;
             }
         """)
-        
-        # 2. Left Side: Avatar & Status Label
-        avatar_layout = QVBoxLayout()
-        avatar_layout.setSpacing(10)
-        avatar_layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        
-        # Avatar (Circular Image)
-        self.avatar_label = QLabel()
-        avatar_size = 70
-        # Replace 'avatar.png' with your actual image path
-        img_name = f"{self.sex}{self.ocupation}.jpeg"  # Assuming the image name is based on occupation
-        img_path = os.path.join(PROJECT_ROOT, "assets", "role", img_name)
-        pixmap = QPixmap(img_path)
-        # Crop to the center 85%
-        crop_ratio = 0.85
-        crop_size = int(min(pixmap.width(), pixmap.height()) * crop_ratio)
-        x = (pixmap.width() - crop_size) // 2
-        y = (pixmap.height() - crop_size) // 2
-        cropped = pixmap.copy(x, y, crop_size, crop_size)
-        # Scale to avatar size
-        scaled = cropped.scaled(avatar_size, avatar_size, Qt.KeepAspectRatio, Qt.SmoothTransformation)
-        self.avatar_label.setPixmap(self.get_circle_avatar(scaled))
-        
-        # Status Badge (暂停中 / Paused)
-        status_label = QLabel(self.status)
-        status_label.setFixedSize(65, 24)
-        status_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        status_label.setStyleSheet("""
-            background-color: #FFF5EB;
-            color: #FF9233;
-            border: 1px solid #FFE3CC;
-            border-radius: 6px;
-            font-size: 12px;
-            font-family: "Microsoft YaHei", sans-serif;
-        """)
-        
-        avatar_layout.addWidget(self.avatar_label)
-        avatar_layout.addWidget(status_label)
-        
-        # 3. Right Side: Text Information
-        text_layout = QVBoxLayout()
-        text_layout.setSpacing(8)
-        text_layout.setAlignment(Qt.AlignmentFlag.AlignVCenter)
-        
-        # Username Title
-        title_label = QLabel(self.name)
-        title_label.setStyleSheet("""
-            color: #1A2844;
-            font-size: 20px;
-            font-weight: bold;
-            font-family: "Microsoft YaHei", sans-serif;
-        """)
-        
-        # Subtitle Activity
-        subtitle_label = QLabel(self.task)
-        subtitle_label.setStyleSheet("""
-            color: #626D7F;
-            font-size: 15px;
-            font-family: "Microsoft YaHei", sans-serif;
-        """)
-        
-        # Progress Information
-        progress_label = QLabel(f"{self.progress}/{self.total}")
-        progress_label.setStyleSheet("""
-            color: #1A2844;
-            font-size: 14px;
-            font-family: "Microsoft YaHei", sans-serif;
-        """)
-        
-        text_layout.addWidget(title_label)
-        text_layout.addWidget(subtitle_label)
-        
-        # 4. Assemble Main Layout
-        main_layout = QHBoxLayout()
-        main_layout.setContentsMargins(20, 15, 20, 15)
-        main_layout.setSpacing(20)
-        
-        main_layout.addLayout(avatar_layout)
-        main_layout.addLayout(text_layout)
-        main_layout.addStretch() # Pushes layout to the left
 
-        self.setLayout(main_layout)
+        #############################
+        # Avatar
+        #############################
+
+        self.avatarLabel = QLabel()
+
+        self.statusLabel = QLabel()
+        self.statusLabel.setFixedSize(65,24)
+        self.statusLabel.setAlignment(Qt.AlignCenter)
+
+        avatarLayout = QVBoxLayout()
+        avatarLayout.setAlignment(Qt.AlignCenter)
+        avatarLayout.setSpacing(10)
+
+        avatarLayout.addWidget(self.avatarLabel)
+        avatarLayout.addWidget(self.statusLabel)
+
+        #############################
+        # Text
+        #############################
+
+        self.titleLabel = QLabel()
+        self.subtitleLabel = QLabel()
+        self.progressLabel = QLabel()
+
+        self.titleLabel.setStyleSheet("""
+            color:#1A2844;
+            font-size:20px;
+            font-weight:bold;
+        """)
+
+        self.subtitleLabel.setStyleSheet("""
+            color:#626D7F;
+            font-size:15px;
+        """)
+
+        self.progressLabel.setStyleSheet("""
+            color:#1A2844;
+            font-size:14px;
+        """)
+
+        textLayout = QVBoxLayout()
+        textLayout.setSpacing(8)
+        textLayout.setAlignment(Qt.AlignVCenter)
+
+        textLayout.addWidget(self.titleLabel)
+        textLayout.addWidget(self.subtitleLabel)
+        textLayout.addWidget(self.progressLabel)
+
+        #############################
+        # Main Layout
+        #############################
+
+        layout = QHBoxLayout(self)
+        layout.setContentsMargins(20,15,20,15)
+        layout.setSpacing(20)
+
+        layout.addLayout(avatarLayout)
+        layout.addLayout(textLayout)
+        layout.addStretch()
+
+    def setData(self, name, occupation, sex, task, progress, total, status,):
+
+        self.titleLabel.setText(name)
+        self.subtitleLabel.setText(task)
+        self.progressLabel.setText(f"{progress}/{total}")
+
+        if status == "运行中":
+            self.statusLabel.setStyleSheet("""
+                background:#E8FFF0;
+                color:#18A957;
+                border:1px solid #A9E7BF;
+                border-radius:6px;
+            """)
+
+        elif status == "暂停中":
+            self.statusLabel.setStyleSheet("""
+                background:#FFF5EB;
+                color:#FF9233;
+                border:1px solid #FFE3CC;
+                border-radius:6px;
+            """)
+
+        else:
+            self.statusLabel.setStyleSheet("""
+                background:#F3F4F6;
+                color:#666666;
+                border:1px solid #DDDDDD;
+                border-radius:6px;
+            """)
+
+        self.statusLabel.setText(status)
+
+        avatarSize = 70
+
+        imgName = f"{sex}{occupation}.jpeg"
+        imgPath = os.path.join(PROJECT_ROOT, "assets", "role", imgName)
+
+        pixmap = QPixmap(imgPath)
+
+        if not pixmap.isNull():
+
+            cropRatio = 0.85
+            cropSize = int(min(pixmap.width(), pixmap.height()) * cropRatio)
+
+            x = (pixmap.width() - cropSize) // 2
+            y = (pixmap.height() - cropSize) // 2
+
+            cropped = pixmap.copy(x, y, cropSize, cropSize)
+
+            scaled = cropped.scaled(
+                avatarSize,
+                avatarSize,
+                Qt.KeepAspectRatio,
+                Qt.SmoothTransformation,
+            )
+
+            self.avatarLabel.setPixmap(self.get_circle_avatar(scaled))
         
     def get_circle_avatar(self, pixmap):
         """Helper function to crop any square image into a perfect circle."""

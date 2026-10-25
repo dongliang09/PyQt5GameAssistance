@@ -42,8 +42,17 @@ class DashboardPage(QWidget):
         # stats_layout.addWidget(self.create_stat_card("✔", "已完成", "5"))
 
         # layout.addLayout(stats_layout)
+        self.roleRow = RoleRow(self)
 
-        layout.addWidget(RoleRow(self))
+        scrollArea = QScrollArea()
+        scrollArea.setWidgetResizable(False)
+        scrollArea.setWidget(self.roleRow)
+
+        scrollArea.setHorizontalScrollBarPolicy(Qt.ScrollBarAsNeeded)
+        scrollArea.setVerticalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
+        scrollArea.setFrameShape(QFrame.NoFrame)
+
+        layout.addWidget(scrollArea)
 
         # Middle
         middle_layout = QHBoxLayout()
